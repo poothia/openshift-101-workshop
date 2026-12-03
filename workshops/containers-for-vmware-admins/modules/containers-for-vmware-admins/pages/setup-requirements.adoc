@@ -1,6 +1,6 @@
-= Containers and Kubernetes for VMware Admins: Setup Requirements
+= Container and Kubernetes Fundamentals: Setup Requirements
 
-This page lists everything needed to run the Containers and Kubernetes for VMware Admins workshop.
+This page lists everything needed to run the Container and Kubernetes Fundamentals workshop.
 The instructor prepares the cluster ahead of time, and attendees only need the items under <<workstation>>.
 
 The workshop is demo-led: the instructor runs every demo, and attendees who have cluster access can follow along in their own project.

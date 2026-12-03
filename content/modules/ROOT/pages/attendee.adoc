@@ -17,13 +17,13 @@ You don't have to install the command-line tools on your laptop: xref:cli-tools.
 
 == Workshops
 
-* xref:containers-for-vmware-admins:index.adoc[Containers and Kubernetes for VMware Admins]: containers, Kubernetes and OpenShift for infrastructure and VMware administrators who are new to them.
+* xref:containers-for-vmware-admins:index.adoc[Container and Kubernetes Fundamentals]: containers, Kubernetes and OpenShift for infrastructure and VMware administrators who are new to them.
 * xref:openshift-fundamentals:index.adoc[OpenShift Fundamentals]: the web console and `oc`, projects, building and deploying an application, and Routes.
 * xref:running-applications:index.adoc[Running Applications]: images, configuration, observability, scaling, debugging and deployment strategies.
 // add-workshop.py adds workshops above this line
 
 == Where to Begin
 
-If you are new to containers and Kubernetes, begin with xref:containers-for-vmware-admins:index.adoc[Containers and Kubernetes for VMware Admins].
+If you are new to containers and Kubernetes, begin with xref:containers-for-vmware-admins:index.adoc[Container and Kubernetes Fundamentals].
 Otherwise, begin with xref:openshift-fundamentals:index.adoc[OpenShift Fundamentals].
 If your instructor has set a different order, follow theirs.

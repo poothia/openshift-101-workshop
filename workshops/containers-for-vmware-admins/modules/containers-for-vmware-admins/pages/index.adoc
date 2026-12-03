@@ -1,4 +1,4 @@
-= Containers and Kubernetes for VMware Admins
+= Container and Kubernetes Fundamentals
 
 This workshop is an introduction for infrastructure and VMware administrators who have never worked with containers, Kubernetes or OpenShift.
 It is built for a virtual classroom: short talks, live demos, and Q&A at the end of every module.

@@ -18,7 +18,7 @@ The site is one Antora component, so a single navigation spans every workshop.
 |The home part: the Workshop Home, Workshop Instructor Guide and Workshop Attendee Guide pages, and the `antora.yml` whose title, navigation and attributes the whole site uses.
 
 |`workshops/containers-for-vmware-admins/`
-|Containers and Kubernetes for VMware Admins.
+|Container and Kubernetes Fundamentals.
 
 |`workshops/openshift-fundamentals/`
 |OpenShift Fundamentals.

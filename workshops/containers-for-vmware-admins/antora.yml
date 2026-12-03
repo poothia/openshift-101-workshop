@@ -8,7 +8,7 @@ nav:
 
 asciidoc:
   attributes:
-    lab_name: "Containers and Kubernetes for VMware Admins"
+    lab_name: "Container and Kubernetes Fundamentals"
     page-pagination: true
     tabs-sync-option: ''
     # The raw files that the pages apply

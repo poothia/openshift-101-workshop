@@ -1,7 +1,7 @@
 = OpenShift Fundamentals
 
 This workshop covers what OpenShift is, how it differs from Kubernetes, and how to work with it: the web console and the `oc` command line, projects, building and deploying an application from source code, and exposing it with Routes.
-Attendees who are new to containers and Kubernetes can take Containers and Kubernetes for VMware Admins first.
+Attendees who are new to containers and Kubernetes can take Container and Kubernetes Fundamentals first.
 
 Before you start, make sure your environment meets the xref:setup-requirements.adoc[Setup Requirements].
 
