@@ -1,7 +1,7 @@
 # Used only when this workshop is built alone (preview.sh --workshop containers-for-vmware-admins):
 # in the full site, content/antora.yml provides the title, nav and attributes.
 name: ROOT
-title: "Containers and Kubernetes for VMware Admins"
+title: "Containers and Kubernetes fundamentals"
 version: ~
 nav:
   - modules/containers-for-vmware-admins/nav.adoc
