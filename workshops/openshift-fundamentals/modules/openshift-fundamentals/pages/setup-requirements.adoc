@@ -19,7 +19,7 @@ The instructor prepares the cluster and accounts ahead of time; attendees prepar
 |OpenShift Container Platform.
 
 |Size
-|Room for each attendee's builds and test deployments of the retail store sample app's `cart` service.
+|Room for each attendee's demo pods in Day-2 Basics and Troubleshooting.
 
 |Routes
 |A wildcard DNS name for the default ingress (`*.apps.CLUSTER_NAME.BASE_DOMAIN`) that attendees' computers can resolve and reach, for the web console and the Routes in Networking.
@@ -36,11 +36,7 @@ Check them on clusters that were installed with optional capabilities turned off
 
 |Web console (`Console` capability)
 |Default
-|Command Line Interface and Web Console, Application Deployment
-
-|Builds (`Build` capability) and the internal image registry, with storage configured
-|Default
-|Application Deployment: `oc create build`, `oc new-build` and `oc new-app`
+|Command Line Interface and Web Console
 
 |OVN-Kubernetes network plugin
 |Default
@@ -63,19 +59,7 @@ Check them on clusters that were installed with optional capabilities turned off
 
 |`curl`
 |Any current version
-|Command Line Interface and Web Console, Application Deployment
-
-|`podman` or `docker`
-|Any current version
-|Building and running the `cart` image locally in Application Deployment
-
-|`helm`
-|Any current version
-|Packaging the application in Application Deployment
-
-|A clone of https://github.com/redhat-na-ssa/retail-store-sample-app[retail-store-sample-app]
-|`main`
-|The local `podman build` in Application Deployment, which runs from the repository root
+|Command Line Interface and Web Console
 |===
 
 The pages give Linux and Windows versions of the commands that differ between them.
@@ -95,12 +79,7 @@ Some steps need more than a project of your own:
 
 == Network and Image Access
 
-The cluster's nodes and the attendees' workstations reach:
-
-* `github.com`, where the builds and the local build clone the retail store sample app from
-* the registries that the sample app's `src/cart/Dockerfile` pulls its base images from
-* `registry.access.redhat.com` and `registry.k8s.io`, for the images in Day-2 Basics and Troubleshooting
-// TODO(Jason): name those registries.
+The cluster's nodes reach `registry.access.redhat.com` and `registry.k8s.io`, for the images in Day-2 Basics and Troubleshooting.
 
 Attendees' computers reach the cluster's API, its console, and its Routes under `*.apps.CLUSTER_NAME.BASE_DOMAIN`, and `raw.githubusercontent.com`, where `oc apply` reads the example files.
 
@@ -123,17 +102,3 @@ It prints your user name.
 ----
 oc auth can-i create projectrequests
 ----
-
-. Check that `podman` (or `docker`) and `helm` are installed:
-+
-[source,bash,role=execute]
-----
-podman --version
-----
-+
-[source,bash,role=execute]
-----
-helm version
-----
-+
-Each prints its version.

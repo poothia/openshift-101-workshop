@@ -24,7 +24,7 @@ Together, the workshops aim to:
 |One day: 175 minutes of modules, plus breaks and lunch
 
 |xref:openshift-fundamentals:index.adoc[OpenShift Fundamentals]
-|OpenShift's components and how they differ from Kubernetes, the web console and `oc`, projects and RBAC, building and deploying an application from source, Routes, and day-2 basics and first troubleshooting steps.
+|OpenShift's components and how they differ from Kubernetes, the web console and `oc`, projects and RBAC, Routes, and day-2 basics and first troubleshooting steps.
 |One day
 
 |xref:running-applications:index.adoc[Running Applications]

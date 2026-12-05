@@ -13,6 +13,4 @@ asciidoc:
     tabs-sync-option: ''
     # The raw files that the pages apply
     openshift-fundamentals-examples: https://raw.githubusercontent.com/redhat-na-ssa/openshift-101-workshop/main/workshops/openshift-fundamentals/modules/openshift-fundamentals/examples
-    page-links:
-    - url: https://github.com/redhat-na-ssa/retail-store-sample-app
-      text: Application Source Repository
+    page-links: []

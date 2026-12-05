@@ -94,7 +94,7 @@ In this section, we’ll explore how OpenShift manages images that have already 
 
 === ImageStreams
 
-In Kubernetes, you typically reference container images by their full registry URL and tag. But in OpenShift, you have the option to use something more flexible: an `ImageStream`. You have already created one in the "Application Deployment" module!
+In Kubernetes, you typically reference container images by their full registry URL and tag. But in OpenShift, you have the option to use something more flexible: an `ImageStream`.
 
 An ImageStream is a resource that acts like a pointer to one or more related images. It lets you manage versions, automate updates, and even trigger builds or deployments when a new image is available.
 
