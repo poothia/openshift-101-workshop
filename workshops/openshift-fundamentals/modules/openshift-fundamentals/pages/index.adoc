@@ -1,6 +1,6 @@
 = OpenShift Fundamentals
 
-This workshop covers what OpenShift is, how it differs from Kubernetes, and how to work with it: the web console and the `oc` command line, projects, building and deploying an application from source code, and exposing it with Routes.
+This workshop covers what OpenShift is, how it differs from Kubernetes, and how to work with it: the web console and the `oc` command line, projects, building and deploying an application from source code, exposing it with Routes, and first troubleshooting steps.
 Attendees who are new to containers and Kubernetes can take Container and Kubernetes Fundamentals first.
 
 Before you start, make sure your environment meets the xref:setup-requirements.adoc[Setup Requirements].
@@ -21,6 +21,8 @@ By the end of this workshop, participants will be equipped with foundational kno
 
 * **Expose Applications with Customized Routing**: Learn how to create and configure OpenShift *routes* to expose services externally, including path-based and weighted routing, TLS termination, and annotation-based settings.
 
+* **Troubleshoot Applications and Check Cluster Health**: Check nodes and cluster Operators, understand node maintenance, and work through the first troubleshooting steps for an application that won't start.
+
 == Modules
 
 . xref:01-background.adoc[Background]: why you might use OpenShift for application development.
@@ -30,3 +32,4 @@ By the end of this workshop, participants will be equipped with foundational kno
 . xref:05-projects.adoc[Projects]: OpenShift's workspace resource.
 . xref:06-application-deployment.adoc[Application Deployment]: how to create an application image from source code and package it for OpenShift.
 . xref:07-openshift-networking.adoc[Networking]: configuration options for exposing application traffic.
+. xref:08-day-two-troubleshooting.adoc[Day-2 Basics and Troubleshooting]: the cluster from an administrator's side, and four broken applications to fix.

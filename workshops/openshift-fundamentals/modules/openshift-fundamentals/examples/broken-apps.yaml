@@ -1,5 +1,5 @@
 # Four applications, each broken in a different, common way.
-# Module 5 troubleshoots them one at a time.
+# Day-2 Basics and Troubleshooting fixes them one at a time.
 ---
 # 1. The image tag does not exist.
 apiVersion: apps/v1

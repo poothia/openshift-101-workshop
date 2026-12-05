@@ -1,4 +1,4 @@
-= Module 4: Configuration, Storage and Networking
+= Module 3: Configuration, Storage and Networking
 
 [NOTE]
 ====
@@ -271,6 +271,30 @@ oc exec toolbox -- curl --silent --max-time 5 http://site:8080
 oc exec toolbox -- curl --silent --max-time 5 http://web:8080/hostname
 ----
 
+Give the `web` Service a Route, so it can also be reached from outside the cluster through the OpenShift router:
+
+[source,sh,role=execute]
+----
+oc expose service/web
+----
+
+Save its host name:
+
+[source,sh,role=execute]
+----
+HOST=$(oc get route web \
+  --output jsonpath='{.spec.host}')
+----
+
+Call it through the router, the same way someone outside the cluster would:
+
+[source,sh,role=execute]
+----
+curl \
+  --max-time 5 \
+  "http://$HOST/hostname"
+----
+
 Apply a policy that selects every pod in the project and allows nothing in:
 
 .netpol-deny-all.yaml
@@ -300,7 +324,7 @@ oc exec toolbox -- curl --silent --max-time 5 http://site:8080
 oc exec toolbox -- curl --silent --max-time 5 http://web:8080/hostname
 ----
 
-The `web` Route from Module 3 stops working too, because the router is outside the project.
+The `web` Route stops working too, because the router is outside the project.
 Save its host name again if your terminal has lost it:
 
 [source,sh,role=execute]
@@ -386,7 +410,9 @@ List the policies now in force:
 oc get networkpolicies
 ----
 
-Remove them before Module 5, so they don't get in the way:
+=== Clean up
+
+Remove the policies:
 
 [source,sh,role=execute]
 ----
@@ -394,6 +420,29 @@ oc delete networkpolicy \
   deny-all-ingress \
   allow-toolbox-to-site \
   allow-from-openshift-ingress
+----
+
+To remove everything else this workshop created in your project, including the database's volume:
+
+[source,sh,role=execute]
+----
+oc delete deployment,service,route,pvc \
+  --selector 'app in (web,site,db)'
+----
+
+[source,sh,role=execute]
+----
+oc delete configmap site-content
+----
+
+[source,sh,role=execute]
+----
+oc delete secret db-credentials
+----
+
+[source,sh,role=execute]
+----
+oc delete pod toolbox
 ----
 
 [#recap]

@@ -8,3 +8,4 @@
 *** xref:openshift-fundamentals:05-projects.adoc[Projects]
 *** xref:openshift-fundamentals:06-application-deployment.adoc[Application Deployment]
 *** xref:openshift-fundamentals:07-openshift-networking.adoc[Networking]
+*** xref:openshift-fundamentals:08-day-two-troubleshooting.adoc[Day-2 Basics and Troubleshooting]

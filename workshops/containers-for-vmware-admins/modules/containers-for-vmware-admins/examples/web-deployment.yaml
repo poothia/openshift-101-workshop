@@ -17,7 +17,7 @@ spec:
       labels:
         app: web
     spec:
-      # These settings match what OpenShift enforces anyway (Module 3 explains them);
+      # These settings match what OpenShift enforces anyway;
       # writing them out keeps OpenShift from printing security warnings.
       securityContext:
         runAsNonRoot: true

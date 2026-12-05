@@ -1,4 +1,4 @@
-= Module 5: Day-2 Basics and Troubleshooting
+= Day-2 Basics and Troubleshooting
 
 [NOTE]
 ====
@@ -9,9 +9,9 @@ The cordon, drain and uncordon steps were not run, because that cluster has only
 *Time:* 40 minutes
 
 "Day 2" means everything after installation: keeping the platform healthy and helping the people whose applications run on it.
-This module shows the cluster from an administrator's side, then works through the four failures you will be asked about most often.
+This section shows the cluster from an administrator's side, then works through the four failures you will be asked about most often.
 
-.In this module
+.In this section
 * <<admin-view>>
 * <<oc-kubectl>>
 * <<method>>
@@ -28,7 +28,7 @@ Each node reports its status (`Ready` or not), its capacity, and how much of it 
 When a node is `NotReady`, its pods are eventually recreated elsewhere.
 
 Cluster Operators::
-As Module 3 showed, every part of the platform reports its own health.
+Every part of the platform is run by a cluster Operator that reports its own health, which `oc get clusteroperators` lists.
 A degraded Operator usually names the problem in its status message.
 
 Maintenance::
@@ -118,7 +118,7 @@ The console shows the same information: a pod's *Details*, *Events* and *Logs* t
 [#demo]
 == Demo: Four Broken Applications
 
-Everyone can follow this demo in their own project.
+Run this demo in one of your own projects.
 
 === The admin's view (cluster read access)
 
@@ -178,7 +178,7 @@ Don't read it yet: diagnose them from what the cluster tells you.
 [source,sh,role=execute,subs="attributes+"]
 ----
 oc apply \
-  --filename {vmware-admins-examples}/broken-apps.yaml
+  --filename {openshift-fundamentals-examples}/broken-apps.yaml
 ----
 
 OpenShift prints a Pod Security warning as it accepts the file, just before the line for `broken-root`: something in it wants to run as `runAsUser=0`.
@@ -241,7 +241,7 @@ env | grep DATABASE
 ----
 
 The variable isn't set.
-The fix belongs in the Deployment, for example from a ConfigMap or Secret as in Module 4.
+The fix belongs in the Deployment, for example from a ConfigMap or Secret.
 
 === broken-pending
 
@@ -267,12 +267,36 @@ oc describe replicaset \
   --selector app=broken-root
 ----
 
-Its events say `FailedCreate` and `unable to validate against any security context constraint`: the pod asks to run as user 0, and the SCCs available to it don't allow root.
-The fix is an image and settings that don't need root, as in Module 3.
+Its events say `FailedCreate` and `unable to validate against any security context constraint`: the pod asks to run as user 0, and the security context constraints (SCCs) available to it don't allow root, as xref:03-ocp-vs-k8s.adoc[OpenShift vs Kubernetes] describes.
+The fix is an image and settings that don't need root.
 
 === Open a shell in a healthy container
 
-For comparison, open a shell in the running `toolbox` pod, look at its processes, then leave with `exit`:
+For comparison, start a healthy pod with a few everyday tools:
+
+.toolbox-pod.yaml
+[%collapsible]
+====
+[source,yaml]
+----
+include::example$toolbox-pod.yaml[]
+----
+====
+
+[source,sh,role=execute,subs="attributes+"]
+----
+oc apply \
+  --filename {openshift-fundamentals-examples}/toolbox-pod.yaml
+----
+
+[source,sh,role=execute]
+----
+oc wait pod/toolbox \
+  --for=condition=Ready \
+  --timeout=120s
+----
+
+Open a shell in it, look at its processes, then leave with `exit`:
 
 [source,sh,role=execute]
 ----
@@ -291,26 +315,10 @@ Delete the broken applications:
 [source,sh,role=execute,subs="attributes+"]
 ----
 oc delete \
-  --filename {vmware-admins-examples}/broken-apps.yaml
+  --filename {openshift-fundamentals-examples}/broken-apps.yaml
 ----
 
-To remove everything this workshop created in your project, including the database's volume:
-
-[source,sh,role=execute]
-----
-oc delete deployment,service,route,buildconfig,imagestream,pvc \
-  --selector 'app in (web,site,db,hello-s2i)'
-----
-
-[source,sh,role=execute]
-----
-oc delete configmap site-content
-----
-
-[source,sh,role=execute]
-----
-oc delete secret db-credentials
-----
+Delete the `toolbox` pod:
 
 [source,sh,role=execute]
 ----
@@ -321,7 +329,7 @@ oc delete pod toolbox
 == Where to Keep Learning
 
 ifdef::full-site[]
-* xref:openshift-fundamentals:index.adoc[OpenShift Fundamentals], the next workshop on this site: deploying and exposing applications on OpenShift in depth.
+* xref:running-applications:index.adoc[Running Applications], the next workshop on this site.
 endif::[]
 * https://developers.redhat.com/developer-sandbox[Red Hat Developer Sandbox]: a free OpenShift project to keep practising in.
 * https://www.redhat.com/en/interactive-labs/openshift[Red Hat interactive labs for OpenShift]: short guided exercises in the browser.

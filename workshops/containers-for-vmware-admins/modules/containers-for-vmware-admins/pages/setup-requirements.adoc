@@ -9,11 +9,10 @@ One shared cluster serves the whole class.
 == Cluster
 
 * OpenShift Container Platform 4.22.
-* At least three worker nodes, with room for every attendee's demo pods (about 1 CPU core and 1.5 GiB of memory requested per attendee at the busiest point, in Module 4).
-* Enough spare capacity to drain one worker in Module 5, if the instructor plans to show it.
-* A default StorageClass with dynamic provisioning and `ReadWriteOnce` block volumes, for Module 4, such as the vSphere CSI driver or OpenShift Data Foundation's Ceph RBD.
+* At least three worker nodes, with room for every attendee's demo pods (about 1 CPU core and 1.5 GiB of memory requested per attendee at the busiest point, in Module 3).
+* A default StorageClass with dynamic provisioning and `ReadWriteOnce` block volumes, for Module 3, such as the vSphere CSI driver or OpenShift Data Foundation's Ceph RBD.
 Avoid an NFS class as the default: PostgreSQL refuses to start when its data directory isn't owned by the user it runs as, which is common on NFS exports that map file ownership.
-* A wildcard DNS name for the default ingress (`*.apps.CLUSTER_DOMAIN`) that attendees' computers can resolve and reach, for Routes in Modules 3 and 4.
+* A wildcard DNS name for the default ingress (`*.apps.CLUSTER_DOMAIN`) that attendees' computers can resolve and reach, for Routes in Module 3.
 
 == Operators and Cluster Components
 
@@ -24,17 +23,8 @@ Check them on clusters that were installed with optional capabilities turned off
 |===
 |Component |Used for
 
-|Builds (`Build` capability) and the internal image registry, with storage configured
-|Source-to-Image build in Module 3
-
-|Cluster Samples Operator (`openshift-samples` capability), with the `httpd` ImageStream in the `openshift` project
-|The builder image for the Module 3 build
-
 |Web console (`Console` capability)
-|Modules 3 and 5
-
-|Platform monitoring
-|`oc adm top nodes` in Module 5
+|*Copy login command*, and the Web Terminal if it is installed
 |===
 
 *Optional:* the Web Terminal Operator, from the console's Operator catalog.
@@ -46,7 +36,7 @@ Each attendee needs:
 
 * a user account in the cluster's identity provider
 * their own project, in which they hold the `admin` role
-* the `cluster-reader` role across the cluster, for the read-only node, Operator and StorageClass commands in Modules 3 to 5
+* the `cluster-reader` role across the cluster, for `oc get storageclass` in Module 3
 
 The instructor needs `cluster-admin`, for the steps marked *Instructor only*.
 
@@ -97,11 +87,9 @@ oc adm policy add-role-to-user admin USER \
 
 The cluster's nodes pull from:
 
-* `registry.access.redhat.com` (UBI images, httpd)
+* `registry.access.redhat.com` (UBI images)
 * `registry.k8s.io` (the `agnhost` web server)
 * `quay.io` (PostgreSQL)
-* `docker.io` (nginx in Module 3; Docker Hub limits anonymous pulls per address, so a large class behind one address may need a mirror or a logged-in pull secret)
-* `github.com` (the Source-to-Image build clones its source repository)
 
 Attendees' computers, or the Web Terminal, reach:
 
@@ -120,39 +108,9 @@ They can create Deployments in their project (expect `yes`):
 oc auth can-i create deployments
 ----
 
-They can read cluster Operators (expect `yes`):
-
-[source,sh,role=execute]
-----
-oc auth can-i list clusteroperators
-----
-
-They can see node usage (expect a table of nodes):
-
-[source,sh,role=execute]
-----
-oc adm top nodes
-----
-
 A default StorageClass exists (expect one class marked `(default)`):
 
 [source,sh,role=execute]
 ----
 oc get storageclass
-----
-
-The builder image for Module 3 exists:
-
-[source,sh,role=execute]
-----
-oc get imagestream httpd \
-  --namespace openshift
-----
-
-The internal registry is running (expect every replica ready under `READY`, such as `2/2`; `NotFound` means the registry is turned off):
-
-[source,sh,role=execute]
-----
-oc get deployment image-registry \
-  --namespace openshift-image-registry
 ----

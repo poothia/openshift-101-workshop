@@ -58,10 +58,10 @@ It spreads connections across the pods behind it, and other pods find it by name
 Namespace::
 A named area of the cluster that holds a team's or an application's objects.
 Names only need to be unique within a namespace, and access rights and quotas are usually set per namespace.
-OpenShift calls a namespace a _project_ (Module 3).
+OpenShift calls a namespace a _project_.
 
 To expose a Service outside the cluster, Kubernetes has the Ingress object, and OpenShift adds Routes.
-Module 3 covers both.
+Module 3 gives a Service a Route.
 
 [#labels]
 == Labels and Selectors: How Objects Find Each Other

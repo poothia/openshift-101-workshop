@@ -339,17 +339,17 @@ oc exec toolbox -- id
 ----
 
 The user ID is a large number that nobody chose, and it is not root.
-OpenShift picked it for your project; Module 3 explains why.
+OpenShift picked it for your project, so that containers don't run as root unless an administrator allows it.
 
 Leave the `toolbox` pod running.
-Modules 2 and 4 use it to test connections from inside the cluster.
+Modules 2 and 3 use it to test connections from inside the cluster.
 
 [#recap]
 == What Changes for You
 
 * A container is a set of processes on a shared kernel, not a machine. Limits are kernel settings, not virtual hardware.
 * You don't patch or log in to fix a container. You build a new image and replace the container.
-* Anything a container writes outside a volume disappears with it. Module 4 covers storage that lasts.
+* Anything a container writes outside a volume disappears with it. Module 3 covers storage that lasts.
 * Images live in registries and are identified by digest. Tags are convenient but can move.
 
 == Knowledge Check
@@ -368,7 +368,7 @@ One. Every container on a host shares the host's kernel.
 [%collapsible]
 ====
 The container was replaced, and the fix lived only in the old container's writable layer.
-The fix belongs in the image, or in configuration supplied from outside the container (Module 4).
+The fix belongs in the image, or in configuration supplied from outside the container (Module 3).
 ====
 
 *Why might two people who pull `ubi9/httpd-24:latest` a month apart get different images?*

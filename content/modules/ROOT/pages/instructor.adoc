@@ -20,11 +20,11 @@ Together, the workshops aim to:
 
 
 |xref:containers-for-vmware-admins:index.adoc[Container and Kubernetes Fundamentals]
-|Containers, Kubernetes building blocks, what OpenShift adds, configuration, storage, networking and first troubleshooting steps, for administrators with no container background. Demo-led, no coding.
-|One day: 285 minutes of modules, plus the concept map, breaks and lunch
+|Containers, Kubernetes building blocks, configuration, storage and networking, for administrators with no container background. Demo-led, no coding.
+|One day: 175 minutes of modules, plus breaks and lunch
 
 |xref:openshift-fundamentals:index.adoc[OpenShift Fundamentals]
-|OpenShift's components and how they differ from Kubernetes, the web console and `oc`, projects and RBAC, building and deploying an application from source, and Routes.
+|OpenShift's components and how they differ from Kubernetes, the web console and `oc`, projects and RBAC, building and deploying an application from source, Routes, and day-2 basics and first troubleshooting steps.
 |One day
 
 |xref:running-applications:index.adoc[Running Applications]
@@ -65,10 +65,10 @@ xref:downloads.adoc[Downloads] has every file of the release: the PDF, the Helm 
 The workshops build on each other in the order listed, and each one stands on its own.
 
 Half day::
-// TODO(Jason): no workshop is timed for a half day. From the module times, the concept map and
-// Modules 1 to 3 of Container and Kubernetes Fundamentals take about 200 minutes plus a break.
+// TODO(Jason): no workshop is timed for a half day. From the module times,
+// all of Container and Kubernetes Fundamentals (Modules 1 to 3) takes about 175 minutes plus a break.
 // Confirm that, or name the OpenShift Fundamentals pages that fit.
-The concept map and Modules 1 to 3 of Container and Kubernetes Fundamentals.
+Container and Kubernetes Fundamentals (Modules 1 to 3).
 
 One day::
 Container and Kubernetes Fundamentals, for administrators new to containers.
@@ -108,7 +108,7 @@ A one-day delivery runs on this schedule:
 |Time |Session
 
 |9:00 to 9:10 AM
-|Welcome, and the xref:containers-for-vmware-admins:concept-map.adoc[concept map] that ties the day together
+|Welcome and introductions
 
 |9:10 to 10:10 AM
 |xref:containers-for-vmware-admins:01-vms-to-containers.adoc[Module 1: From Virtual Machines to Containers]
@@ -122,17 +122,8 @@ A one-day delivery runs on this schedule:
 |11:20 AM to 12:05 PM
 |Lunch
 
-|12:05 to 1:15 PM
-|xref:containers-for-vmware-admins:03-what-openshift-adds.adoc[Module 3: What OpenShift Adds]
-
-|1:15 to 2:10 PM
-|xref:containers-for-vmware-admins:04-config-storage-networking.adoc[Module 4: Configuration, Storage and Networking]
-
-|2:10 to 2:20 PM
-|Break
-
-|2:20 to 3:00 PM
-|xref:containers-for-vmware-admins:05-day-two-troubleshooting.adoc[Module 5: Day-2 Basics and Troubleshooting]
+|12:05 to 1:00 PM
+|xref:containers-for-vmware-admins:03-config-storage-networking.adoc[Module 3: Configuration, Storage and Networking]
 |===
 
 === OpenShift Fundamentals and Running Applications

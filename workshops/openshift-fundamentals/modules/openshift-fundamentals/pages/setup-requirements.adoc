@@ -45,6 +45,10 @@ Check them on clusters that were installed with optional capabilities turned off
 |OVN-Kubernetes network plugin
 |Default
 |OpenShift vs Kubernetes
+
+|Platform monitoring
+|Default
+|Day-2 Basics and Troubleshooting: `oc adm top nodes`
 |===
 
 == Attendee Workstation
@@ -84,6 +88,7 @@ Some steps need more than a project of your own:
 
 * OpenShift vs Kubernetes creates a namespace with `oc create ns`, installs a project template in `openshift-config`, and reads the cluster network configuration.
 * Networking runs a command inside the router in `openshift-ingress`.
+* Day-2 Basics and Troubleshooting reads nodes, node usage and the cluster version, which needs the `cluster-reader` role. Its cordon, drain and uncordon steps are *Instructor only* and need `cluster-admin`, plus enough spare capacity to drain one worker.
 
 // TODO(Jason): do attendees run these steps themselves (with cluster-admin, as the Showroom
 // values in deploy/ suggest with the kubeadmin console user), or does the instructor show them?
@@ -94,9 +99,10 @@ The cluster's nodes and the attendees' workstations reach:
 
 * `github.com`, where the builds and the local build clone the retail store sample app from
 * the registries that the sample app's `src/cart/Dockerfile` pulls its base images from
+* `registry.access.redhat.com` and `registry.k8s.io`, for the images in Day-2 Basics and Troubleshooting
 // TODO(Jason): name those registries.
 
-Attendees' computers reach the cluster's API, its console, and its Routes under `*.apps.CLUSTER_NAME.BASE_DOMAIN`.
+Attendees' computers reach the cluster's API, its console, and its Routes under `*.apps.CLUSTER_NAME.BASE_DOMAIN`, and `raw.githubusercontent.com`, where `oc apply` reads the example files.
 
 == Verification Checklist
 
